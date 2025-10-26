@@ -1,0 +1,188 @@
+[data-rk] .rk_modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid #e5e7eb;
+  max-width: 440px;
+  width: 90vw;
+  font-family: 'Poppins', sans-serif;
+  z-index: 10000;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+[data-rk] .rk_modal-header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding: 0 20px;
+}
+
+[data-rk] .rk_modal-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-rk] .rk_modal-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+[data-rk] .rk_connect-wallet-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+[data-rk] .rk_connect-wallet-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 2px solid #f3f4f6;
+  border-radius: 16px;
+  background: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-rk] .rk_connect-wallet-option::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.1), transparent);
+  transition: left 0.6s;
+}
+
+[data-rk] .rk_connect-wallet-option:hover::before {
+  left: 100%;
+}
+
+[data-rk] .rk_connect-wallet-option:hover {
+  border-color: #4f46e5;
+  background: #f8faff;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+}
+
+[data-rk] .rk_wallet-option-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  transition: color 0.3s ease;
+}
+
+[data-rk] .rk_connect-wallet-option:hover .rk_wallet-option-name {
+  color: #4f46e5;
+}
+
+[data-rk] .rk_modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #f8fafc;
+  border: 2px solid #f1f5f9;
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #64748b;
+  font-size: 20px;
+}
+
+[data-rk] .rk_modal-close:hover {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: white;
+  transform: rotate(90deg);
+}
+
+[data-rk] .rk_modal-overlay {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  animation: overlayFadeIn 0.3s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-rk] .rk_wallet-option-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+[data-rk] .rk_connect-wallet-option:hover .rk_wallet-option-icon {
+  transform: scale(1.1);
+}
+
+[data-rk] .rk_connect-wallet-option {
+  background: linear-gradient(135deg, #f8faff, #e0e7ff);
+  border: 2px solid #e0e7ff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-rk] .rk_connect-wallet-option:hover {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  border-color: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+}
+
+[data-rk] .rk_connect-wallet-option:hover .rk_wallet-option-name {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  [data-rk] .rk_modal-dialog {
+    padding: 24px 20px;
+    border-radius: 20px;
+    margin: 16px;
+  }
+  
+  [data-rk] .rk_modal-title {
+    font-size: 24px;
+  }
+  
+  [data-rk] .rk_connect-wallet-option {
+    padding: 16px;
+  }
+}

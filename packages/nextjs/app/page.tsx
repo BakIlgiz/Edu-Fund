@@ -1,71 +1,102 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import type { NextPage } from "next";
-import { useAccount } from "wagmi";
-import { BugAntIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { Address } from "~~/components/scaffold-eth";
+import { useAccount, useDisconnect, useBalance } from 'wagmi';
+import { useAuth } from '../contexts/AuthContext';
+import { LogoutButton } from '../components/LogoutButton';
+import { UserEmail } from '../components/UserEmail';
+import { StudentProfileButton } from '../components/StudentProfileButton';
 
-const Home: NextPage = () => {
-  const { address: connectedAddress } = useAccount();
+export default function Home() {
+  const { address, isConnected } = useAccount();
+  const { disconnect } = useDisconnect();
+  const { data: balance } = useBalance({ address });
+  const { user, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   return (
-    <>
-      <div className="flex items-center flex-col grow pt-10">
-        <div className="px-5">
-          <h1 className="text-center">
-            <span className="block text-2xl mb-2">Welcome to</span>
-            <span className="block text-4xl font-bold">Scaffold-ETH 2</span>
-          </h1>
-          <div className="flex justify-center items-center space-x-2 flex-col">
-            <p className="my-2 font-medium">Connected Address:</p>
-            <Address address={connectedAddress} />
-          </div>
-          <p className="text-center text-lg">
-            Get started by editing{" "}
-            <code className="italic bg-base-300 text-base font-bold max-w-full break-words break-all inline-block">
-              packages/nextjs/app/page.tsx
-            </code>
-          </p>
-          <p className="text-center text-lg">
-            Edit your smart contract{" "}
-            <code className="italic bg-base-300 text-base font-bold max-w-full break-words break-all inline-block">
-              YourContract.sol
-            </code>{" "}
-            in{" "}
-            <code className="italic bg-base-300 text-base font-bold max-w-full break-words break-all inline-block">
-              packages/hardhat/contracts
-            </code>
-          </p>
-        </div>
+    <div className="min-h-screen bg-white">
+      <header className="navbar">
+        <div className="logo"><a href="/">EduFund</a></div>
+        <nav className="nav-container">
+          <a href="/how-it-works" className="nav-link">How it Works</a>
+          <a href="/students" className="nav-link">Students</a>
+          
+          {user ? (
+            <div className="user-nav-section">
+              <UserEmail />
+              {user.role === 'student' && <StudentProfileButton />}
+              
+              {isConnected && address && balance && (
+                <div className="balance-display">
+                  <div className="balance-label">BALANCE</div>
+                  <div className="balance-amount">{parseFloat(balance.formatted).toFixed(4)} ETH</div>
+                </div>
+              )}
 
-        <div className="grow bg-base-300 w-full mt-16 px-8 py-12">
-          <div className="flex justify-center items-center gap-12 flex-col md:flex-row">
-            <div className="flex flex-col bg-base-100 px-10 py-10 text-center items-center max-w-xs rounded-3xl">
-              <BugAntIcon className="h-8 w-8 fill-secondary" />
-              <p>
-                Tinker with your smart contract using the{" "}
-                <Link href="/debug" passHref className="link">
-                  Debug Contracts
-                </Link>{" "}
-                tab.
-              </p>
+              {isConnected && address ? (
+                <div className="dropdown dropdown-end">
+                  <div tabIndex={0} role="button" className="wallet-address-btn">
+                    <span>🟢</span>
+                    {address.slice(0, 6)}...{address.slice(-4)}
+                  </div>
+                  <ul tabIndex={0} className="dropdown-content">
+                    <li>
+                      <button onClick={() => navigator.clipboard.writeText(address)}>
+                        📋 Copy Address
+                      </button>
+                    </li>
+                    <li>
+                      <a href={`https://etherscan.io/address/${address}`} target="_blank" rel="noopener noreferrer">
+                        🔍 View on Explorer
+                      </a>
+                    </li>
+                    <li>
+                      <button onClick={() => disconnect()}>
+                        🚪 Disconnect
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              ) : (
+                <a href="/connect-wallet" className="connect-wallet-btn">
+                  🔗 Connect Wallet
+                </a>
+              )}
+
+              <LogoutButton />
             </div>
-            <div className="flex flex-col bg-base-100 px-10 py-10 text-center items-center max-w-xs rounded-3xl">
-              <MagnifyingGlassIcon className="h-8 w-8 fill-secondary" />
-              <p>
-                Explore your local transactions with the{" "}
-                <Link href="/blockexplorer" passHref className="link">
-                  Block Explorer
-                </Link>{" "}
-                tab.
-              </p>
-            </div>
+          ) : (
+            <a href="/loginPage" className="login-btn">
+              🔑 Log In
+            </a>
+          )}
+        </nav>
+      </header>
+
+      <section className="hero">
+        <div className="hero-text">
+          <h1>Empower Education Through Transparency</h1>
+          <p>Support talented students directly through blockchain-based donations. Every contribution is recorded on-chain for full transparency.</p>
+          <div className="hero-buttons">
+            <a href="/students" className="btn-primary">
+              👀 Explore Students
+            </a>
+            <a href="/how-it-works" className="btn-outline">
+              How it Works
+            </a>
           </div>
         </div>
-      </div>
-    </>
+        <div className="hero-image">
+          <img src="/edu.png" alt="Education illustration" />
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2025 EduFund. Built with ❤️ at ETH Bishkek Hackathon.</p>
+      </footer>
+    </div>
   );
-};
-
-export default Home;
+}
